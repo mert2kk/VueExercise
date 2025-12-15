@@ -1,5 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import HomePage from './pages/homePage.vue'
+</script>
 
-<template><div>App</div></template>
+<template>
+  <div><HomePage /></div>
+</template>
 
 <style scoped></style>

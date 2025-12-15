@@ -6,14 +6,20 @@
     <div class="actions" v-if="cartTotal > 0">
       <button class="checkout-btn">Ödemeyi Tamamla ({{ cartTotal }} TL)</button>
     </div>
+    <div v-if="freeShipping">Free Shipping Earned!</div>
   </div>
 </template>
 
 <script setup lang="ts">
 import OurCart from '@/components/OurCart.vue'
 import { useShop } from '@/composables/useShop'
+import { computed } from 'vue'
 
 const { cartTotal } = useShop()
+
+const freeShipping = computed(() => {
+  return cartTotal.value > 100000 ? true : false
+})
 </script>
 
 <style scoped>
